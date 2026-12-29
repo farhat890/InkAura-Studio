@@ -1,0 +1,475 @@
+
+/* =========================================
+   INKAURA STUDIO — WALL PREVIEW
+   Complete CSS: Photo Preview + Live AR
+========================================= */
+
+.ia-wall-preview-module {
+    --ia-gold: #d4af37;
+    --ia-gold-light: #f2d878;
+    --ia-obsidian: #09090b;
+    --ia-emerald: #0e4637;
+
+    color: #f4f4f6;
+    display: grid;
+    gap: 1rem;
+}
+
+.ia-wall-preview-module * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PHOTO UPLOAD SECTION
+========================================= */
+
+.ia-wall-preview-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+}
+
+.ia-wall-upload {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1rem;
+    border: 1px solid rgba(212,175,55,.35);
+    background: rgba(20,20,25,.92);
+    border-radius: 10px;
+    color: #e9e5dc;
+    font-size: .9rem;
+}
+
+.ia-wall-upload input {
+    width: 100%;
+    max-width: 100%;
+    color: #cbc6b9;
+}
+
+/* =========================================
+   PHOTO PREVIEW BUTTONS
+========================================= */
+
+.ia-wall-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex-wrap: wrap;
+}
+
+.ia-wall-preview-btn {
+    min-height: 43px;
+    border: 1px solid rgba(212,175,55,.55);
+    border-radius: 7px;
+    padding: .7rem 1.05rem;
+    background: #171510;
+    color: #e5c158;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.ia-wall-preview-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 25px rgba(212,175,55,.13);
+}
+
+.ia-wall-preview-btn:focus-visible {
+    outline: 2px solid #f2d878;
+    outline-offset: 3px;
+}
+
+.ia-wall-preview-btn:disabled {
+    opacity: .55;
+    cursor: progress;
+    transform: none;
+}
+
+.ia-wall-preview-btn--primary {
+    color: #100f0a;
+    border-color: transparent;
+    background: linear-gradient(125deg, #d4af37, #f2d878 54%, #b88625);
+}
+
+/* =========================================
+   PHOTO PREVIEW STATUS
+========================================= */
+
+.ia-wall-preview-status {
+    min-height: 1.4rem;
+    padding: .65rem .8rem;
+    border-left: 3px solid rgba(212,175,55,.6);
+    background: rgba(20,20,25,.7);
+    color: #c9c3b7;
+    font-size: .86rem;
+    line-height: 1.55;
+}
+
+.ia-wall-preview-status[data-state="success"] {
+    border-left-color: #4ade80;
+}
+
+.ia-wall-preview-status[data-state="warning"] {
+    border-left-color: #fbbf24;
+}
+
+.ia-wall-preview-status[data-state="error"] {
+    border-left-color: #f87171;
+    color: #fecaca;
+}
+
+/* =========================================
+   PHOTO PREVIEW STAGE
+========================================= */
+
+.ia-wall-stage-shell {
+    padding: .55rem;
+    border: 1px solid rgba(212,175,55,.25);
+    border-radius: 12px;
+    background: #080809;
+    box-shadow: 0 15px 48px rgba(0,0,0,.28);
+}
+
+.ia-wall-stage {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 35%, #29272a, #121214 72%, #070708);
+    border-radius: 7px;
+}
+
+.ia-wall-room-image {
+    display: block;
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    object-fit: contain;
+}
+
+.ia-wall-stage:not(.has-room) .ia-wall-room-image {
+    min-height: 360px;
+    opacity: 0;
+}
+
+.ia-wall-stage:not(.has-room)::before {
+    content: 'Upload a room photo to preview your artwork';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    text-align: center;
+    color: rgba(235,226,197,.7);
+    font-size: .95rem;
+    background: linear-gradient(140deg, rgba(8,8,10,.2), rgba(7,35,28,.45));
+}
+
+/* =========================================
+   ARTWORK FRAME
+========================================= */
+
+.ia-wall-frame {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 40%;
+    width: min(36%, 320px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    transform-origin: 0 0;
+    visibility: hidden;
+    padding: 0;
+
+    border: 0;
+    background: linear-gradient(
+        135deg,
+        #fff0a8 0%,
+        #9a6b1b 8%,
+        #e1bd4c 18%,
+        #4f3510 28%,
+        #d7b64e 48%,
+        #f3dd88 58%,
+        #765019 73%,
+        #d3ae3d 88%,
+        #fff0a8 100%
+    );
+
+    box-shadow:
+        var(--ia-shadow-x, 8px) var(--ia-shadow-y, 8px) 18px rgba(0,0,0,.54),
+        0 3px 7px rgba(0,0,0,.42),
+        inset 0 0 0 1px rgba(255,243,189,.72);
+
+    filter: brightness(var(--ia-art-brightness, .94)) saturate(.93);
+    will-change: transform, filter;
+}
+
+.ia-wall-frame::before {
+    content: '';
+    position: absolute;
+    inset: 2.1%;
+    pointer-events: none;
+    border: 1px solid rgba(255,238,169,.75);
+    box-shadow: inset 0 0 0 1px rgba(56,34,6,.55);
+    z-index: 3;
+}
+
+.ia-wall-frame__mat {
+    position: absolute;
+    inset: 5.2%;
+    padding: 3.3%;
+    background: linear-gradient(135deg,#d9cda8,#f5ecd2 27%,#b4a47c 100%);
+    box-shadow: inset 0 1px 4px rgba(0,0,0,.7), 0 0 0 1px rgba(26,17,5,.75);
+}
+
+.ia-wall-frame__mat img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    background: #101014;
+    box-shadow: 0 1px 7px rgba(0,0,0,.45);
+}
+
+/* =========================================
+   FRAME ADJUSTMENT HANDLES
+========================================= */
+
+.ia-wall-handles {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.ia-wall-handle {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #fff2b0;
+    border-radius: 50%;
+    background: #bd8f27;
+    box-shadow: 0 1px 8px rgba(0,0,0,.7);
+    transform: translate(-50%,-50%);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+}
+
+.ia-wall-handle:active {
+    cursor: grabbing;
+}
+
+/* =========================================
+   PHOTO PREVIEW HELP TEXT
+========================================= */
+
+.ia-wall-help {
+    margin: 0;
+    color: #9ca3af;
+    font-size: .82rem;
+    line-height: 1.55;
+}
+
+/* =========================================
+   LIVE AR MAIN SECTION
+========================================= */
+
+.ia-live-ar {
+    margin-top: 1.5rem;
+    padding: 1.3rem;
+    display: grid;
+    gap: 1rem;
+    color: #f4f4f6;
+    background: linear-gradient(145deg, #111113, #09090b);
+    border: 1px solid rgba(212, 175, 55, .4);
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+}
+
+/* =========================================
+   LIVE AR HEADING
+========================================= */
+
+.ia-live-ar__heading h3 {
+    margin: 0 0 .45rem;
+    color: var(--ia-gold-light, #f2d878);
+    font-size: 1.25rem;
+}
+
+.ia-live-ar__heading p {
+    margin: 0;
+    color: #b8b5ad;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LIVE AR BUTTONS
+========================================= */
+
+.ia-live-ar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.ia-live-ar__actions button {
+    flex: 1 1 160px;
+}
+
+.ia-live-ar__actions button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   LIVE AR STATUS MESSAGE
+========================================= */
+
+.ia-live-ar__status {
+    min-height: 44px;
+    padding: .75rem .9rem;
+    color: #e5c158;
+    background: rgba(20, 20, 25, .9);
+    border-left: 3px solid var(--ia-gold, #d4af37);
+    border-radius: 5px;
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+.ia-live-ar__status[data-state="success"] {
+    color: #86efac;
+    border-left-color: #4ade80;
+}
+
+.ia-live-ar__status[data-state="warning"] {
+    color: #fcd34d;
+    border-left-color: #fbbf24;
+}
+
+.ia-live-ar__status[data-state="error"] {
+    color: #fecaca;
+    border-left-color: #f87171;
+}
+
+/* =========================================
+   LIVE AR CAMERA VIEWPORT
+========================================= */
+
+.ia-live-ar__viewport {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #050505;
+    border: 1px solid rgba(212, 175, 55, .25);
+    border-radius: 10px;
+}
+
+.ia-live-ar__placeholder {
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    color: #aaa;
+    text-align: center;
+    font-size: .95rem;
+    background: radial-gradient(ellipse at center, #202020 0%, #090909 75%);
+}
+
+.ia-live-ar__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    outline: none;
+}
+
+/* =========================================
+   LIVE AR HELP TEXT
+========================================= */
+
+.ia-live-ar .ia-wall-help {
+    margin: 0;
+    color: #9ca3af;
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+
+    .ia-wall-preview-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .ia-wall-stage:not(.has-room) .ia-wall-room-image {
+        min-height: 270px;
+    }
+
+    .ia-wall-frame__mat {
+        inset: 4%;
+        padding: 3%;
+    }
+
+    .ia-wall-handle {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ia-wall-preview-actions > button {
+        flex: 1 1 auto;
+    }
+
+    .ia-live-ar {
+        padding: 1rem;
+    }
+
+    .ia-live-ar__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ia-live-ar__actions button {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .ia-live-ar__viewport,
+    .ia-live-ar__placeholder,
+    .ia-live-ar__canvas {
+        min-height: 300px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ia-wall-preview-btn {
+        transition: none;
+    }
+
+    .ia-live-ar * {
+        scroll-behavior: auto;
+        transition: none !important;
+    }
+}

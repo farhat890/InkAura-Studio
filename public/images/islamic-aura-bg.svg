@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="gEmerald" cx="18%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#0D9488" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gGold" cx="84%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#D4B464" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gSapphire" cx="78%" cy="82%" r="46%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gRose" cx="22%" cy="84%" r="42%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#F43F5E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#B08D3B"/>
+    </linearGradient>
+    <pattern id="girihTile" width="180" height="180" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="url(#goldStroke)" stroke-width="1.2" stroke-opacity="0.38">
+        <polygon points="90,12 112,68 168,90 112,112 90,168 68,112 12,90 68,68"/>
+        <rect x="35" y="35" width="110" height="110" transform="rotate(45 90 90)"/>
+        <circle cx="90" cy="90" r="46" stroke="#0D9488" stroke-opacity="0.25"/>
+        <circle cx="90" cy="90" r="22" stroke="#D97706" stroke-opacity="0.35"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#FCFBF8"/>
+  <rect width="1600" height="900" fill="url(#gEmerald)"/>
+  <rect width="1600" height="900" fill="url(#gGold)"/>
+  <rect width="1600" height="900" fill="url(#gSapphire)"/>
+  <rect width="1600" height="900" fill="url(#gRose)"/>
+  <rect width="1600" height="900" fill="url(#girihTile)"/>
+
+  <!-- Modern Colorful Islamic Arch & Mandala Accents -->
+  <g transform="translate(800, 450)" fill="none">
+    <circle r="360" stroke="#B08D3B" stroke-width="2" stroke-opacity="0.32" stroke-dasharray="10 8"/>
+    <circle r="310" stroke="#0F766E" stroke-width="2" stroke-opacity="0.28"/>
+    <circle r="245" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.24" stroke-dasharray="6 6"/>
+    <polygon points="0,-330 95,-95 330,0 95,95 0,330 -95,95 -330,0 -95,-95" stroke="#C9A44E" stroke-width="2" stroke-opacity="0.35"/>
+    <polygon points="0,-330 95,-95 330,0 95,95 0,330 -95,95 -330,0 -95,-95" transform="rotate(45)" stroke="#0D9488" stroke-width="1.8" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- Left & Right Pointed Islamic Arch Silhouettes -->
+  <path d="M 40 900 L 40 340 Q 40 140 220 70 Q 400 140 400 340 L 400 900" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-opacity="0.25"/>
+  <path d="M 1200 900 L 1200 340 Q 1200 140 1380 70 Q 1560 140 1560 340 L 1560 900" fill="none" stroke="#B08D3B" stroke-width="2.5" stroke-opacity="0.30"/>
+</svg>
